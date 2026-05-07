@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unblocked Hub</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0a001f;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Falling Purple Stars Background */
+    .stars {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #c026d3, 0 0 15px #a855f7;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #c026d3, #a855f7, #7e22ce);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(192, 38, 211, 0.5);
+    }
+
+    .section {
+      background: rgba(30, 10, 60, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(192, 38, 211, 0.3);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 30px;
+    }
+
+    .proxy-input {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    input {
+      flex: 1;
+      padding: 16px;
+      font-size: 17px;
+      border: none;
+      border-radius: 12px;
+      background: #1a0033;
+      color: white;
+    }
+
+    button {
+      padding: 16px 24px;
+      font-size: 16px;
+      background: linear-gradient(45deg, #c026d3, #a855f7);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(192, 38, 211, 0.4);
+    }
+
+    .proxy-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 15px;
+    }
+
+    .game {
+      background: rgba(40, 20, 70, 0.9);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+      border: 1px solid rgba(192, 38, 211, 0.2);
+    }
+
+    .game:hover {
+      transform: scale(1.08);
+      background: rgba(160, 80, 200, 0.3);
+      border-color: #c026d3;
+    }
+
+    .title {
+      margin-bottom: 15px;
+      color: #d8b4fe;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling Stars -->
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+    <header>
+      <h1>Unblocked Hub</h1>
+      <p style="color:#c4b5fd; margin-top:10px;">Games • Proxy • School Safe</p>
+    </header>
+
+    <!-- Proxy Section -->
+    <div class="section">
+      <h2 class="title">🌐 Web Proxy</h2>
+      <div class="proxy-input">
+        <input type="text" id="proxyUrl" placeholder="Enter website (youtube.com, roblox.com, etc.)" />
+        <button onclick="goProxy()">Surf</button>
+      </div>
+      <div class="proxy-buttons">
+        <button onclick="tryProxy(0)">Proxy 1</button>
+        <button onclick="tryProxy(1)">Proxy 2</button>
+        <button onclick="tryProxy(2)">Proxy 3</button>
+        <button onclick="tryProxy(3)">Proxy 4</button>
+      </div>
+    </div>
+
+    <!-- Games Section -->
+    <div class="section">
+      <h2 class="title">🎮 Games</h2>
+      <div class="games-grid">
+        <a href="https://poki.com/" target="_blank" class="game">Poki Games</a>
+        <a href="https://crazygames.com/" target="_blank" class="game">CrazyGames</a>
+        <a href="https://slope-game.github.io/" target="_blank" class="game">Slope</a>
+        <a href="https://1v1.lol/" target="_blank" class="game">1v1.LOL</a>
+        <a href="https://retro bowl unblocked.github.io/" target="_blank" class="game">Retro Bowl</a>
+        <a href="https://geometrydashfree.github.io/" target="_blank" class="game">Geometry Dash</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Falling Purple Stars
+    function createStar() {
+      const star = document.createElement('div');
+      star.className = 'star';
+      
+      const size = Math.random() * 4 + 2;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.left = `${Math.random() * 100}vw`;
+      star.style.top = `-10px`;
+      star.style.opacity = Math.random() * 0.8 + 0.4;
+      
+      const duration = Math.random() * 8 + 6;
+      star.style.animationDuration = `${duration}s`;
+      
+      document.getElementById('stars').appendChild(star);
+
+      setTimeout(() => star.remove(), duration * 1000 + 1000);
+    }
+
+    // Create stars continuously
+    setInterval(createStar, 80);
+
+    // Proxy Functions
+    const proxyList = [
+      "https://uvix.dev/",
+      "https://proxy.itsjaden.xyz/",
+      "https://corsproxy.io/?",
+      "https://api.allorigins.win/raw?url="
+    ];
+
+    function goProxy() {
+      tryProxy(0);
+    }
+
+    function tryProxy(index) {
+      let url = document.getElementById("proxyUrl").value.trim();
+      if (!url) {
+        alert("Please type a website (example: youtube.com)");
+        return;
+      }
+      if (!url.startsWith("http")) url = "https://" + url;
+      
+      window.open(proxyList[index] + encodeURIComponent(url), "_blank");
+    }
+
+    // Allow pressing Enter in input
+    document.getElementById("proxyUrl").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") goProxy();
+    });
+  </script>
+</body>
+</html>
